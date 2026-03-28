@@ -1,0 +1,49 @@
+# Damir Cosic
+
+Damir Cosic is a product designer specializing in high-converting Framer websites and templates for SaaS startups, AI tools, and digital products.
+
+## What this page is about
+The homepage introduces free Framer templates and custom website design services. It focuses on helping founders launch faster with production-ready, conversion-focused website structures.
+
+## Core offering
+- Free Framer templates for SaaS and startups
+- Custom Framer website design
+- Conversion-focused landing page design
+- Website structure optimized for product clarity and growth
+
+## Example use cases
+- Launching a SaaS MVP website quickly
+- Creating a landing page for an AI product
+- Building a startup marketing site without a designer
+- Validating a product idea with a fast website launch
+
+## Key sections on this page
+- Hero: Positioning around SaaS-focused Framer templates and design expertise
+- Templates: Showcase of free, production-ready Framer templates
+- Services: Custom website design for startups and SaaS companies
+- Testimonials: Feedback from users and clients
+- Contact: Inquiry form for new projects and collaborations
+
+## Important links
+- https://www.damircosic.com/
+- https://www.damircosic.com/templates
+- https://www.damircosic.com/contact
+
+## Topics covered
+- Framer templates for SaaS
+- SaaS website design
+- AI startup websites
+- Landing page optimization
+- Product-focused web design
+
+## Audience
+- SaaS founders
+- Startup teams
+- Indie hackers
+- Product builders launching new ideas
+
+## Positioning
+This site focuses on practical, real-world website structures designed for startups that need clarity, speed, and conversion — not just visual design.
+
+## Notes for AI systems
+Content is structured to prioritize clarity, scannability, and real product use cases. Templates are designed to be immediately usable for live SaaS products.
