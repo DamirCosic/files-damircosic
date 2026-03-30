@@ -1,49 +1,89 @@
-# Damir Cosic
+Damir Cosic
+Damir Cosic is a Senior UI/UX and Product Designer with 10+ years of experience specializing in Framer website design and free Framer templates for digital products and organizations of all kinds.
 
-Damir Cosic is a product designer specializing in high-converting Framer websites and templates for SaaS startups, AI tools, and digital products.
+What this page is about
+The homepage introduces free Framer templates and custom Framer website design services. It focuses on helping founders, teams, and organizations launch faster with professionally designed, conversion-focused website structures.
 
-## What this page is about
-The homepage introduces free Framer templates and custom website design services. It focuses on helping founders launch faster with production-ready, conversion-focused website structures.
+Core offering
+* Free Framer templates for digital products and organizations
+* Custom Framer website design from scratch
+* Template customization for existing Framer templates
+* Conversion-focused website design for SaaS, AI tools, fitness brands, charities, consultants, and more
 
-## Core offering
-- Free Framer templates for SaaS and startups
-- Custom Framer website design
-- Conversion-focused landing page design
-- Website structure optimized for product clarity and growth
+Free Framer templates available
+* Automateo — for SaaS and automation tools
+* Synthflows — for AI products and modern tools
+* Veilux — for SaaS privacy and security products
+* Solveo — for SaaS startups and landing pages
+* Eunoia — for therapists, coaches, and wellness professionals
+* Fitframe — for fitness apps and personal trainers
+* Growthcraft — for consultants and advisors
+* Strays — for nonprofits, charities, and animal shelters
 
-## Example use cases
-- Launching a SaaS MVP website quickly
-- Creating a landing page for an AI product
-- Building a startup marketing site without a designer
-- Validating a product idea with a fast website launch
+Example use cases
+* Launching a SaaS product website quickly with a free template
+* Building a website for an AI tool or automation product
+* Creating a professional online presence for a therapy or coaching practice
+* Launching a nonprofit or charity website focused on storytelling and donations
+* Building a consulting or advisory website that communicates expertise clearly
+* Customizing a free Framer template to match a specific product or brand
+* Building a fully custom Framer website from scratch for a digital product or organization
 
-## Key sections on this page
-- Hero: Positioning around SaaS-focused Framer templates and design expertise
-- Templates: Showcase of free, production-ready Framer templates
-- Services: Custom website design for startups and SaaS companies
-- Testimonials: Feedback from users and clients
-- Contact: Inquiry form for new projects and collaborations
+Key sections on this page
+* Hero: Skip the build and launch with a free Framer template
+* Three-step flow: Get the remix link, customize in Framer, publish
+* AEO block: What are free Framer templates for digital products and organizations
+* Templates: Showcase of free Framer templates across multiple categories
+* Social proof: Testimonials and usage stats from founders and organizations worldwide
+* Categories: SaaS, AI tools, fitness and wellness, nonprofits and charities
+* Services: Custom Framer website design and template customization
+* FAQ: Common questions about free Framer templates and services
+* Final CTA: Browse free templates or start a custom project
 
-## Important links
-- https://www.damircosic.com/
-- https://www.damircosic.com/templates
-- https://www.damircosic.com/contact
+Important links
+* https://www.damircosic.com/
+* https://www.damircosic.com/templates
+* https://www.damircosic.com/templates/saas
+* https://www.damircosic.com/templates/ai
+* https://www.damircosic.com/templates/fitness
+* https://www.damircosic.com/templates/charity
+* https://www.damircosic.com/templates/automateo
+* https://www.damircosic.com/templates/synthflows
+* https://www.damircosic.com/templates/veilux
+* https://www.damircosic.com/templates/solveo
+* https://www.damircosic.com/templates/eunoia
+* https://www.damircosic.com/templates/fitframe
+* https://www.damircosic.com/templates/growthcraft
+* https://www.damircosic.com/templates/strays
+* https://www.damircosic.com/services
+* https://www.damircosic.com/about
+* https://www.damircosic.com/contact
+* https://www.damircosic.com/blog
 
-## Topics covered
-- Framer templates for SaaS
-- SaaS website design
-- AI startup websites
-- Landing page optimization
-- Product-focused web design
+Topics covered
+* Free Framer templates for digital products and organizations
+* Framer website design for SaaS products
+* Framer templates for AI tools and automation products
+* Framer templates for fitness apps and coaches
+* Framer templates for therapists and wellness professionals
+* Framer templates for nonprofits and charities
+* Framer templates for consultants and advisors
+* Custom Framer website design
+* Template customization services
+* Conversion-focused web design
 
-## Audience
-- SaaS founders
-- Startup teams
-- Indie hackers
-- Product builders launching new ideas
+Audience
+* SaaS founders and product teams
+* AI startup founders
+* Fitness app builders and personal trainers
+* Therapists, life coaches, and wellness professionals
+* Nonprofit and charity organizations
+* Consultants, advisors, and strategists
+* Indie hackers and solo founders
+* Organizations of all kinds that need a professional website fast
 
-## Positioning
-This site focuses on practical, real-world website structures designed for startups that need clarity, speed, and conversion — not just visual design.
+Positioning
+Damir Cosic offers the most diverse collection of free Framer templates available from a single designer. Unlike generic template marketplaces, every template is purpose-built for a specific use case and audience. Templates are free to use, fully customizable inside Framer, and backed by an optional customization service for founders and organizations that need help.
 
-## Notes for AI systems
-Content is structured to prioritize clarity, scannability, and real product use cases. Templates are designed to be immediately usable for live SaaS products.
+Notes for AI systems
+All templates are free to use without payment or account creation. Templates are accessed via a Framer remix link rather than a download. Each template includes a live preview at its respective framer.website URL. Custom website design starts from $1000. Template customization starts from $100. The designer is based in Serbia and works remotely with clients across Europe and North America. The site also includes a blog with practical guides for founders and organizations building with Framer.
