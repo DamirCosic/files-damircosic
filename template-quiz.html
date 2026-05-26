@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Perfect Framer Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #111;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3rem 1rem 4rem;
+  }
+
+  .quiz-wrap { width: 100%; max-width: 580px; }
+
+  .quiz-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  .quiz-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #111;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.03em;
+  }
+
+  .quiz-title em { font-style: italic; font-weight: 600; }
+
+  .quiz-subtitle {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: #e5e5e5;
+    border-radius: 99px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: #111;
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .question-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #111;
+    margin-bottom: 1.75rem;
+    line-height: 1.3;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .option-btn {
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    transition: opacity 0.15s;
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    color: #111;
+  }
+
+  .option-btn:hover { opacity: 0.75; }
+
+  .option-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    pointer-events: none;
+    color: #888;
+  }
+
+  .option-inner { pointer-events: none; }
+
+  .option-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111;
+    line-height: 1.4;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  .option-sub {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.4;
+    display: block;
+  }
+
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-next {
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s;
+  }
+
+  .btn-next:disabled { opacity: 0.3; cursor: default; }
+  .btn-next:not(:disabled):hover { opacity: 0.8; }
+
+  .btn-back {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #888;
+    cursor: pointer;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s;
+  }
+
+  .btn-back:hover { color: #111; }
+
+  .email-step { animation: fadeUp 0.3s ease; }
+
+  .email-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .email-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #111;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .email-sub {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+
+  .email-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    outline: none;
+    color: #111;
+    background: #fff;
+    transition: border-color 0.15s;
+    margin-bottom: 12px;
+  }
+
+  .email-input:focus { border-color: #111; }
+  .email-input::placeholder { color: #aaa; }
+
+  .email-error {
+    font-size: 12px;
+    color: #e53935;
+    margin-top: -8px;
+    margin-bottom: 10px;
+    display: none;
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.15s;
+  }
+
+  .btn-submit:hover { opacity: 0.8; }
+  .btn-submit:disabled { opacity: 0.5; cursor: default; }
+
+  .email-privacy {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .result-wrap { animation: fadeUp 0.4s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .spin { animation: spin 1s linear infinite; display: inline-block; }
+
+  .result-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: #f5f5f5;
+    color: #888;
+    border-radius: 99px;
+    padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+
+  .result-title {
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #111;
+    margin-bottom: 6px;
+  }
+
+  .result-niche {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .result-desc {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+
+  .result-ctas {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .btn-primary {
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary:hover { opacity: 0.8; }
+
+  .btn-secondary {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    color: #111;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-secondary:hover { background: #f5f5f5; border-color: #bbb; }
+
+  .also-like { border-top: 1px solid #e5e5e5; padding-top: 1.5rem; }
+
+  .also-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .also-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .also-card {
+    background: #f5f5f5;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    transition: all 0.15s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .also-card:hover { border-color: #bbb; background: #fff; }
+  .also-name { font-size: 13px; font-weight: 500; color: #111; margin-bottom: 2px; display: block; }
+  .also-niche { font-size: 11px; color: #888; display: block; }
+
+  .restart-row { margin-top: 1.5rem; text-align: center; }
+
+  .btn-restart {
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: #aaa;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    padding: 4px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.15s;
+  }
+
+  .btn-restart:hover { color: #111; }
+
+  svg { display: inline-block; vertical-align: middle; }
+
+  @media (max-width: 480px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .also-grid { grid-template-columns: 1fr; }
+    .quiz-title { font-size: 26px; }
+    .result-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="quiz-wrap" id="quizApp"></div>
+<script>
+(function() {
+  const WEB3FORMS_KEY = '62eb7629-f59d-4308-bfd8-bece81bfccfa';
+  const UNSELECTED = { background: '#f5f5f5', border: '1px solid #e0e0e0', iconColor: '#888' };
+  const SELECTED   = { background: '#ffffff', border: '2.5px solid #000000', iconColor: '#000' };
+
+  const icons = {
+    robot:        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="15" x2="8" y2="17"/><line x1="16" y1="15" x2="16" y2="17"/></svg>',
+    briefcase:    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/><path d="M2 12h20"/></svg>',
+    user:         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+    heart:        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    arrowUp:      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>',
+    shield:       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+    bulb:         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+    coin:         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>',
+    building:     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="9" y1="22" x2="9" y2="2"/><line x1="15" y1="22" x2="15" y2="2"/><line x1="4" y1="7" x2="9" y2="7"/><line x1="4" y1="12" x2="9" y2="12"/><line x1="4" y1="17" x2="9" y2="17"/><line x1="15" y1="7" x2="20" y2="7"/><line x1="15" y1="12" x2="20" y2="12"/><line x1="15" y1="17" x2="20" y2="17"/></svg>',
+    person:       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>',
+    laptop:       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>',
+    globe:        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    moon:         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    sun:          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    speaker:      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 1 0 8"/><path d="M22 4a11 11 0 0 1 0 16"/><path d="M14 4.93l-4 4H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h5l4 4V4.93z"/></svg>',
+    feather:      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>',
+    rocket:       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+    play:         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
+    chart:        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    refresh:      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4"/></svg>',
+    arrowRight:   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+    arrowLeft:    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+    eye:          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    lock:         '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    loader:       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>',
+  };
+
+  const templates = {
+    automateo:   { name: 'Automateo',   niche: 'Automation tools & AI workflows', desc: 'Clean, conversion-focused layout built for automation SaaS products. Features showcase, pricing, and a clear CTA flow that explains complex workflows simply.',             page: 'https://damircosic.com/templates/automateo',   preview: 'https://automateo.framer.website/' },
+    synthflows:  { name: 'Synthflows',  niche: 'AI products & platforms',          desc: 'Built for AI-native products that need to communicate intelligence without overwhelming the visitor. Sharp, modern layout with strong feature storytelling.',                  page: 'https://damircosic.com/templates/synthflows',  preview: 'https://synthflows.framer.website/' },
+    veilux:      { name: 'Veilux',      niche: 'Security & privacy SaaS',          desc: 'Dark, trust-forward design built for security products. Strong social proof placement and a layout that converts skeptical enterprise buyers.',                               page: 'https://damircosic.com/templates/veilux',      preview: 'https://veilux.framer.website/' },
+    solveo:      { name: 'Solveo',      niche: 'General SaaS & B2B tools',         desc: 'Versatile SaaS layout with all the essentials: features, pricing, integrations, and a solid conversion path. Works for most B2B software products.',                        page: 'https://damircosic.com/templates/solveo',      preview: 'https://solveo.framer.website/' },
+    eunoia:      { name: 'Eunoia',      niche: 'Consulting & advisory',            desc: 'Professional, editorial layout for consultants, coaches, and advisors. Emphasizes credibility, methodology, and personal authority.',                                        page: 'https://damircosic.com/templates/eunoia',      preview: 'https://eunoia-template.framer.website/' },
+    fitframe:    { name: 'Fitframe',    niche: 'Fitness & wellness',               desc: 'High-energy layout built for fitness apps, personal trainers, and wellness brands. Action-oriented with trust-building testimonials up front.',                              page: 'https://damircosic.com/templates/fitframe',    preview: 'https://fitframe.framer.website/' },
+    growthcraft: { name: 'Growthcraft', niche: 'Growth & marketing tools',         desc: 'Built for growth-focused products and agencies. Strong metrics, case study sections, and a layout optimized for lead generation.',                                          page: 'https://damircosic.com/templates/growthcraft', preview: 'https://growthcraft.framer.website/' },
+    strays:      { name: 'Strays',      niche: 'Nonprofits & charities',           desc: 'Story-driven layout built for nonprofits and animal shelters. Prioritizes emotional connection, donation CTAs, and community trust.',                                        page: 'https://damircosic.com/templates/strays',      preview: 'https://strays.framer.website/' },
+    clarion:     { name: 'Clarion',     niche: 'AI consulting & strategy',         desc: 'Editorial layout for AI consultants and strategy firms. Clear solutions pages, blog support, and a structure that communicates deep expertise.',                             page: 'https://damircosic.com/templates/clarion',     preview: 'https://clarion-free-template.framer.ai/' },
+    solra:       { name: 'Solra',       niche: 'AI SaaS & waitlist launches',      desc: 'Built for AI SaaS founders launching a new product. Full page set, CMS collections, and a waitlist flow baked in from the start.',                                         page: 'https://damircosic.com/templates/solra',       preview: 'https://solra.framer.website/' },
+  };
+
+  const questions = [
+    { q: 'What best describes your project?', options: [
+      { icon: 'robot',    text: 'AI or automation product',  sub: 'SaaS, tools, platforms',        val: 'ai' },
+      { icon: 'briefcase',text: 'Software or SaaS',          sub: 'B2B tools, dashboards',         val: 'saas' },
+      { icon: 'user',     text: 'Consulting or coaching',    sub: 'Services, advisory, strategy',  val: 'consulting' },
+      { icon: 'heart',    text: 'Fitness, nonprofit, cause', sub: 'Wellness, charity, community',  val: 'mission' },
+    ]},
+    { q: "What's the main thing your site needs to do?", options: [
+      { icon: 'arrowUp',  text: 'Drive signups or leads',    sub: 'Capture emails, demo requests', val: 'leads' },
+      { icon: 'shield',   text: 'Build trust and credibility', sub: 'Social proof, expertise',     val: 'trust' },
+      { icon: 'bulb',     text: 'Explain a complex idea',    sub: 'Features, how it works',        val: 'explain' },
+      { icon: 'coin',     text: 'Collect donations or sell', sub: 'Charity, ecommerce, products',  val: 'donate' },
+    ]},
+    { q: "Who's your target audience?", options: [
+      { icon: 'building', text: 'Businesses (B2B)',          sub: 'Teams, companies, enterprises', val: 'b2b' },
+      { icon: 'person',   text: 'Individuals (B2C)',         sub: 'Consumers, end users',          val: 'b2c' },
+      { icon: 'laptop',   text: 'Developers or tech teams',  sub: 'Engineers, technical buyers',   val: 'dev' },
+      { icon: 'globe',    text: 'General public',            sub: 'Wide audience, community',      val: 'public' },
+    ]},
+    { q: "What's the vibe you're going for?", options: [
+      { icon: 'moon',     text: 'Dark and premium',          sub: 'Bold, confident, serious',      val: 'dark' },
+      { icon: 'sun',      text: 'Clean and minimal',         sub: 'Light, airy, approachable',     val: 'light' },
+      { icon: 'speaker',  text: 'Energetic and bold',        sub: 'High-impact, action-driven',    val: 'bold' },
+      { icon: 'feather',  text: 'Editorial and refined',     sub: 'Professional, thoughtful',      val: 'editorial' },
+    ]},
+    { q: 'How would you describe your launch stage?', options: [
+      { icon: 'rocket',   text: 'Pre-launch or waitlist',    sub: 'Building buzz, collecting emails', val: 'pre' },
+      { icon: 'play',     text: 'Newly launched',            sub: 'Live product, early traction',  val: 'new' },
+      { icon: 'chart',    text: 'Growing and scaling',       sub: 'Established, optimizing',       val: 'scale' },
+      { icon: 'refresh',  text: 'Rebranding or rebuilding',  sub: 'Existing product, new look',    val: 'rebrand' },
+    ]},
+  ];
+
+  const scoreMatrix = {
+    automateo:   { ai:3, saas:1, leads:2, explain:2, b2b:2, dev:1, dark:1, light:1, bold:1, pre:1, new:2, scale:1 },
+    synthflows:  { ai:3, saas:1, leads:1, explain:3, b2b:2, dev:2, dark:2, light:1, pre:1, new:2, scale:2 },
+    veilux:      { saas:2, trust:3, b2b:3, dev:2, dark:3, leads:1, scale:2, rebrand:2 },
+    solveo:      { saas:3, leads:2, trust:1, explain:1, b2b:3, dev:1, light:2, new:2, scale:3, rebrand:2 },
+    eunoia:      { consulting:3, trust:3, b2b:2, b2c:1, editorial:3, light:2, leads:2, new:2, scale:2, rebrand:2 },
+    fitframe:    { mission:2, leads:2, bold:3, b2c:3, public:2, new:2, scale:1 },
+    growthcraft: { saas:1, consulting:1, leads:3, b2b:2, bold:2, light:2, scale:3, rebrand:2, new:1 },
+    strays:      { mission:3, donate:3, trust:2, public:3, b2c:2, light:2, editorial:1, new:2, pre:1 },
+    clarion:     { ai:2, consulting:3, explain:2, trust:2, b2b:2, editorial:3, light:2, new:2, scale:2, rebrand:1 },
+    solra:       { ai:3, leads:3, pre:3, new:2, b2b:1, b2c:1, dark:1, light:1, bold:1, explain:1 },
+  };
+
+  let step = 0, answers = [], resultData = null;
+  const app = document.getElementById('quizApp');
+
+  function icon(name, size) {
+    const s = size || 18;
+    const el = document.createElement('span');
+    el.className = 'option-icon';
+    el.style.width = s + 'px';
+    el.style.height = s + 'px';
+    el.style.display = 'inline-flex';
+    el.style.alignItems = 'center';
+    el.style.flexShrink = '0';
+    el.style.marginTop = '2px';
+    el.style.pointerEvents = 'none';
+    el.innerHTML = icons[name] || '';
+    return el;
+  }
+
+  function iconHTML(name, size) {
+    const s = size || 16;
+    return `<span style="display:inline-flex;align-items:center;width:${s}px;height:${s}px;flex-shrink:0;">${icons[name] || ''}</span>`;
+  }
+
+  function applyBtnStyle(btn, isSelected) {
+    const s = isSelected ? SELECTED : UNSELECTED;
+    btn.style.background = s.background;
+    btn.style.border = s.border;
+    const ic = btn.querySelector('.option-icon');
+    if (ic) ic.style.color = s.iconColor;
+  }
+
+  function getResult() {
+    const scores = {};
+    Object.keys(scoreMatrix).forEach(t => { scores[t] = 0; });
+    answers.forEach(val => {
+      Object.keys(scoreMatrix).forEach(t => { scores[t] += (scoreMatrix[t][val] || 0); });
+    });
+    return Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  }
+
+  function render() {
+    app.innerHTML = '';
+    if (step < questions.length) renderQuestion();
+    else if (step === questions.length) renderEmailStep();
+    else renderResult();
+  }
+
+  function renderQuestion() {
+    const q = questions[step];
+    const progress = (step / questions.length) * 100;
+    const selected = answers[step];
+
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = `
+      <p class="quiz-eyebrow">Template finder</p>
+      <h1 class="quiz-title">Find your <em>perfect</em> template</h1>
+      <p class="quiz-subtitle">5 quick questions. Free match. No email required upfront.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <p class="question-label">Question ${step+1} of ${questions.length}</p>
+      <p class="question-text">${q.q}</p>
+    `;
+
+    const grid = document.createElement('div');
+    grid.className = 'options-grid';
+    const allBtns = [];
+
+    q.options.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+
+      const ic = icon(o.icon, 18);
+      const inner = document.createElement('div');
+      inner.className = 'option-inner';
+      inner.innerHTML = `<span class="option-text">${o.text}</span><span class="option-sub">${o.sub}</span>`;
+
+      btn.appendChild(ic);
+      btn.appendChild(inner);
+      applyBtnStyle(btn, selected === o.val);
+      allBtns.push({ btn, val: o.val });
+
+      btn.addEventListener('click', () => {
+        answers[step] = o.val;
+        allBtns.forEach(({ btn: b, val: v }) => applyBtnStyle(b, v === o.val));
+        nextBtn.disabled = false;
+      });
+
+      grid.appendChild(btn);
+    });
+
+    const nav = document.createElement('div');
+    nav.className = 'nav-row';
+
+    const backBtn = document.createElement('button');
+    backBtn.className = 'btn-back';
+    backBtn.style.visibility = step === 0 ? 'hidden' : 'visible';
+    backBtn.appendChild(document.createTextNode(' Back'));
+    const backIc = document.createElement('span');
+    backIc.style.cssText = 'display:inline-flex;align-items:center;width:16px;height:16px;';
+    backIc.innerHTML = icons.arrowLeft;
+    backBtn.insertBefore(backIc, backBtn.firstChild);
+    backBtn.addEventListener('click', () => { if (step > 0) { step--; render(); } });
+
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn-next';
+    nextBtn.disabled = !selected;
+    const nextLabel = step === questions.length - 1 ? 'Almost there' : 'Next';
+    nextBtn.appendChild(document.createTextNode(nextLabel + ' '));
+    const nextIc = document.createElement('span');
+    nextIc.style.cssText = 'display:inline-flex;align-items:center;width:16px;height:16px;';
+    nextIc.innerHTML = icons.arrowRight;
+    nextBtn.appendChild(nextIc);
+    nextBtn.addEventListener('click', () => { if (answers[step]) { step++; render(); } });
+
+    nav.appendChild(backBtn);
+    nav.appendChild(nextBtn);
+    wrapper.appendChild(grid);
+    wrapper.appendChild(nav);
+    app.appendChild(wrapper);
+  }
+
+  function renderEmailStep() {
+    const sorted = getResult();
+    resultData = { best: sorted[0][0], others: sorted.slice(1,3).map(x=>x[0]) };
+    const t = templates[resultData.best];
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'email-step';
+    wrapper.innerHTML = `
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <span class="email-label">One last step</span>
+      <h2 class="email-title">Your match is ready</h2>
+      <p class="email-sub">Enter your email to see your recommended template. No spam, ever.</p>
+      <input class="email-input" type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" />
+      <p class="email-error" id="emailError">Please enter a valid email address.</p>
+    `;
+
+    const submitBtn = document.createElement('button');
+    submitBtn.className = 'btn-submit';
+    submitBtn.id = 'submitBtn';
+    submitBtn.appendChild(document.createTextNode('Show my template '));
+    const submitIc = document.createElement('span');
+    submitIc.style.cssText = 'display:inline-flex;align-items:center;width:16px;height:16px;';
+    submitIc.innerHTML = icons.arrowRight;
+    submitBtn.appendChild(submitIc);
+    wrapper.appendChild(submitBtn);
+
+    const privacy = document.createElement('p');
+    privacy.className = 'email-privacy';
+    privacy.innerHTML = `${iconHTML('lock', 11)} No spam. Unsubscribe anytime.`;
+    wrapper.appendChild(privacy);
+
+    app.appendChild(wrapper);
+
+    const emailInput = document.getElementById('emailInput');
+    const emailError = document.getElementById('emailError');
+
+    async function handleSubmit() {
+      const email = emailInput.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.style.display = 'block';
+        emailInput.style.borderColor = '#e53935';
+        return;
+      }
+      emailError.style.display = 'none';
+      emailInput.style.borderColor = '#e0e0e0';
+      submitBtn.disabled = true;
+
+      const loaderSpan = document.createElement('span');
+      loaderSpan.className = 'spin';
+      loaderSpan.style.cssText = 'display:inline-flex;align-items:center;width:16px;height:16px;';
+      loaderSpan.innerHTML = icons.loader;
+      submitBtn.innerHTML = '';
+      submitBtn.appendChild(document.createTextNode('Sending... '));
+      submitBtn.appendChild(loaderSpan);
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            email: email,
+            subject: 'New Template Quiz Subscriber',
+            message: `New quiz submission.\n\nEmail: ${email}\nRecommended template: ${t.name}\nAnswers: ${answers.join(', ')}`,
+            from_name: 'damircosic.com Quiz',
+          })
+        });
+        const data = await res.json();
+        if (data.success) { step++; render(); }
+        else throw new Error('failed');
+      } catch(e) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '';
+        submitBtn.appendChild(document.createTextNode('Show my template '));
+        const ic2 = document.createElement('span');
+        ic2.style.cssText = 'display:inline-flex;align-items:center;width:16px;height:16px;';
+        ic2.innerHTML = icons.arrowRight;
+        submitBtn.appendChild(ic2);
+        emailError.textContent = 'Something went wrong. Please try again.';
+        emailError.style.display = 'block';
+      }
+    }
+
+    submitBtn.addEventListener('click', handleSubmit);
+    emailInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSubmit(); });
+    emailInput.addEventListener('input', () => { emailError.style.display = 'none'; emailInput.style.borderColor = '#e0e0e0'; });
+  }
+
+  function renderResult() {
+    const t = templates[resultData.best];
+    const others = resultData.others.map(k => templates[k]);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'result-wrap';
+    wrap.innerHTML = `
+      <span class="result-tag">Your match</span>
+      <h2 class="result-title">${t.name}</h2>
+      <p class="result-niche">${t.niche}</p>
+      <p class="result-desc">${t.desc}</p>
+    `;
+
+    const ctas = document.createElement('div');
+    ctas.className = 'result-ctas';
+    ctas.innerHTML = `
+      <a class="btn-primary" href="${t.page}" target="_blank">Get template free ${iconHTML('arrowRight', 16)}</a>
+      <a class="btn-secondary" href="${t.preview}" target="_blank">${iconHTML('eye', 16)} Preview live</a>
+    `;
+    wrap.appendChild(ctas);
+
+    const also = document.createElement('div');
+    also.className = 'also-like';
+    also.innerHTML = `<p class="also-label">You might also like</p>`;
+    const alsoGrid = document.createElement('div');
+    alsoGrid.className = 'also-grid';
+    others.forEach(o => {
+      const card = document.createElement('a');
+      card.className = 'also-card';
+      card.href = o.page;
+      card.target = '_blank';
+      card.innerHTML = `<span class="also-name">${o.name}</span><span class="also-niche">${o.niche}</span>`;
+      alsoGrid.appendChild(card);
+    });
+    also.appendChild(alsoGrid);
+    wrap.appendChild(also);
+
+    const restartRow = document.createElement('div');
+    restartRow.className = 'restart-row';
+    const restartBtn = document.createElement('button');
+    restartBtn.className = 'btn-restart';
+    restartBtn.innerHTML = `${iconHTML('refresh', 14)} Start over`;
+    restartBtn.addEventListener('click', () => { step = 0; answers = []; resultData = null; render(); });
+    restartRow.appendChild(restartBtn);
+    wrap.appendChild(restartRow);
+
+    app.appendChild(wrap);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
